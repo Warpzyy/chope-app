@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/products" class="text-decoration-none fw-semibold" style="color: var(--chope-medium);">Semua Produk</a></li>
+        <li class="breadcrumb-item active fw-bold text-dark" aria-current="page">{{ produk.nama }}</li>
+      </ol>
+    </nav>
+
+    <div class="row bg-white rounded-4 shadow-lg p-4 p-lg-5 align-items-center border border-light">
+        <div class="col-md-5 text-center mb-4 mb-md-0">
+            <div class="p-3 rounded-4" style="background-color: #FAF6F0;">
+                <img src="{{ url_for('static', filename='images/' + produk.gambar) }}" alt="{{ produk.nama }}" class="img-fluid rounded-4 shadow-sm" style="max-height: 380px; object-fit: contain;">
+            </div>
+        </div>
+        <div class="col-md-7 ps-lg-5">
+            <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill fw-bold mb-2">✓ Stok Tersedia</span>
+            <h1 class="fw-bold mb-2" style="color: var(--chope-dark);">{{ produk.nama }}</h1>
+            <h2 class="fw-bold mb-4" style="color: var(--accent-red);">Rp {{ "{:,.0f}".format(produk.harga).replace(',', '.') }}</h2>
+            
+            <p class="text-muted mb-4" style="text-align: justify; line-height: 1.8; font-size: 1.05rem;">{{ produk.deskripsi }}</p>
+
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <span class="fw-semibold text-dark">Jumlah Box:</span>
+                <div class="input-group" style="width: 140px;">
+                    <button class="btn btn-outline-secondary px-3" type="button" onclick="ubahJumlah(-1)" style="border-radius: 20px 0 0 20px;">-</button>
+                    <input type="text" class="form-control text-center bg-light fw-bold border-secondary border-start-0 border-end-0" id="jumlah" value="1" readonly>
+                    <button class="btn btn-outline-secondary px-3" type="button" onclick="ubahJumlah(1)" style="border-radius: 0 20px 20px 0;">+</button>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <a href="/checkout?product_id={{ produk.id }}" class="btn btn-chope-primary btn-lg w-100 py-3 shadow-sm">Beli Sekarang</a>
+                </div>
+                <div class="col-sm-6">
+                    <button class="btn btn-chope-secondary btn-lg w-100 py-3 shadow-sm" onclick="alert('Berhasil ditambah ke keranjang!')">Tambah ke Keranjang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function ubahJumlah(val) {
+    let input = document.getElementById('jumlah');
+    let current = parseInt(input.value);
+    if(current + val >= 1) {
+        input.value = current + val;
+    }
+}
+</script>
+{% endblock %}

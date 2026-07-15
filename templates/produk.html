@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3 border-bottom pb-4">
+        <div>
+            <span class="text-muted text-uppercase fw-bold tracking-wider" style="font-size: 0.85rem; letter-spacing: 1px;">Katalog Toko</span>
+            <h2 class="fw-bold text-uppercase mb-0 mt-1" style="color: var(--chope-dark);">Semua Varian Produk</h2>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <label for="urut" class="text-nowrap fw-semibold mb-0" style="color: var(--chope-medium);">Urutkan:</label>
+            <select class="form-select shadow-sm" id="urut" style="width: 180px;">
+                <option>Terbaru</option>
+                <option>Harga Terendah</option>
+                <option>Harga Tertinggi</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for prod in daftar_produk %}
+        <div class="col">
+            <div class="card h-100 chope-card shadow-sm border-0">
+                <div class="position-relative overflow-hidden" style="background-color: #f7ede2; height: 260px;">
+                    <img src="{{ url_for('static', filename='images/' + prod.gambar) }}" class="card-img-top w-100 h-100 p-4" alt="{{ prod.nama }}" style="object-fit: contain;">
+                    {% if prod.harga > 20000 %}
+                    <span class="position-absolute top-3 start-3 badge bg-danger px-3 py-2 rounded-pill fw-bold shadow-sm">PREMIUM</span>
+                    {% endif %}
+                </div>
+                <div class="card-body p-4 text-center d-flex flex-column justify-content-between">
+                    <div>
+                        <h5 class="card-title fw-bold mb-2" style="color: var(--chope-dark);">{{ prod.nama }}</h5>
+                        <h4 class="fw-bold mb-4" style="color: var(--chope-medium);">Rp {{ "{:,.0f}".format(prod.harga).replace(',', '.') }}</h4>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <a href="/product/{{ prod.id }}" class="btn btn-outline-chope">Detail Produk</a>
+                        <a href="/checkout?product_id={{ prod.id }}" class="btn btn-chope-primary">Beli Sekarang</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-lg border border-3" style="border-color: var(--chope-medium);">
+            <div class="card-header text-white text-center py-3" style="background-color: var(--chope-dark);">
+                <h4 class="mb-0 fw-bold">🛒 Formulir Pemesanan CHOPÉ</h4>
+            </div>
+            <div class="card-body p-4 bg-white">
+                
+                {% if produk %}
+                <!-- Ringkasan Produk yang dibeli -->
+                <div class="p-3 mb-4 rounded border" style="background-color: #fcf8f3;">
+                    <h5 class="fw-bold mb-2 text-center text-md-start">Ringkasan Pesanan:</h5>
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="{{ url_for('static', filename='images/' + produk.gambar) }}" alt="{{ produk.nama }}" class="rounded shadow-sm" style="width: 60px; height: 60px; object-fit: cover;">
+                            <div>
+                                <h6 class="mb-0 fw-bold">{{ produk.nama }}</h6>
+                                <small class="text-muted">1x Box Original</small>
+                            </div>
+                        </div>
+                        <h5 class="fw-bold text-danger mt-2 mt-md-0">Rp {{ "{:,.0f}".format(produk.harga).replace(',', '.') }}</h5>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Form Checkout -->
+                <form action="/checkout{% if produk %}?product_id={{ produk.id }}{% endif %}" method="POST" novalidate>
+                    <div class="mb-3">
+                        <label for="nama" class="form-label fw-bold">Nama Lengkap</label>
+                        <input type="text" class="form-control" id="nama" name="nama" value="{{ form_data.get('nama', '') }}" placeholder="Contoh: Budi Santoso" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="nohp" class="form-label fw-bold">Nomor Handphone (WhatsApp)</label>
+                        <input type="tel" class="form-control" id="nohp" name="nohp" value="{{ form_data.get('nohp', '') }}" placeholder="Contoh: 08123456789" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="alamat" class="form-label fw-bold">Alamat Pengiriman Lengkap</label>
+                        <textarea class="form-control" id="alamat" name="alamat" rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, kecamatan, kota." required>{{ form_data.get('alamat', '') }}</textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold d-block">Metode Pembayaran</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="pembayaran" id="gopay" value="GoPay" {% if form_data.get('pembayaran') == 'GoPay' %}checked{% endif %}>
+                            <label class="form-check-input-label" for="gopay">GoPay</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="pembayaran" id="shopeepay" value="ShopeePay" {% if form_data.get('pembayaran') == 'ShopeePay' %}checked{% endif %}>
+                            <label class="form-check-input-label" for="shopeepay">ShopeePay</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="pembayaran" id="transfer" value="Transfer Bank" {% if form_data.get('pembayaran') == 'Transfer Bank' %}checked{% endif %}>
+                            <label class="form-check-input-label" for="transfer">Transfer Bank (Mandiri/BCA)</label>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-chope-primary btn-lg py-3">Konfirmasi Pembayaran</button>
+                        <a href="/products" class="btn btn-outline-secondary">Kembali ke Toko</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
